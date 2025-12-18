@@ -1,0 +1,26 @@
+Installation doc : https://docs.astral.sh/uv/getting-started/installation
+
+windows : 
+    powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+
+macos/linux :
+
+    with curl : curl -LsSf https://astral.sh/uv/install.sh | sh
+    with wget : wget -qO- https://astral.sh/uv/install.sh | sh
+
+UV commands (windows) :
+    uv python install 3.12
+    uv python pin 3.12
+    uv venv
+
+Addition dependecies(Alternate method) :
+    uv pip install jupyter ipykernel
+    uv run python -m ipykernel install --user --name docscanner_env --display-name "Doc Scanner (uv)"
+
+To install/freeze additional libraries with UV : 
+    uv pip install -r requirements.txt
+    uv pip freeze > requirements.txt
+
+To run files :
+    uv run python hello_world.py
+    uv run streamlit run app.py
